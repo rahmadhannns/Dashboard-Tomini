@@ -1,0 +1,193 @@
+{
+ "hasil": {
+  "geometri": {
+   "luas_km2": 49731.84817899363,
+   "volume_total_km3": 51967.67769356745,
+   "kedalaman_rata2_m": 1044.9577000743404,
+   "kedalaman_maks_m": 2999.0,
+   "lebar_median_km": 154.28306250000017,
+   "lebar_maks_km": 209.8805625000002,
+   "panjang_barat_timur_km": 332.6538150013049,
+   "volume_0-10m_km3": 482.82359654775706,
+   "volume_0-30m_km3": 1393.625561670014,
+   "volume_0-50m_km3": 2272.674899225015,
+   "volume_0-100m_km3": 4391.4897372566265,
+   "volume_0-200m_km3": 8424.96575737107,
+   "volume_0-500m_km3": 19489.963631825613,
+   "volume_seluruh_km3": 51967.67769356745
+  },
+  "strat": {
+   "mld_min_m": 12.4,
+   "bulan_mld_min": 11,
+   "mld_maks_m": 18.2,
+   "bulan_mld_maks": 7,
+   "termoklin_rata2_m": 49.6311279482812,
+   "N2_maks_rata2_s2": 0.0006338102358958399,
+   "phi_maks_Jm3": 361.0354038750881,
+   "bulan_phi_maks": 8,
+   "phi_min_Jm3": 215.00831345076986,
+   "bulan_phi_min": 2,
+   "n_bulan": 120
+  },
+  "c_input": {
+   "h1_m": 49.6311279482812,
+   "h2_m": 995.3265721260592,
+   "drho_kgm3": 6.023462797393815,
+   "gprime_ms2": 0.05764894638286178
+  },
+  "R": {
+   "c_ms": 1.6508446394571086,
+   "c_semua": {
+    "c_WKB_0_500m": 1.454918998516817,
+    "c_2lapis": 1.6508446394571086
+   },
+   "f_05": 1.2726953901538514e-06,
+   "R_km": 1297.1247104600136,
+   "R_eq_km": 268.54920264367973,
+   "lebar_median_km": 154.28306250000017,
+   "rasio_R_lebar": 8.407434292795505
+  },
+  "ekman": {
+   "tau_maks_musim_Nm2": 0.011742542497813702,
+   "musim_tau_maks": "JJA",
+   "musim_tau_min": "MAM",
+   "M_05_m2s": 9.001477581271336,
+   "M_8_m2s": 0.5644173558604635,
+   "DE_05_m": 393.82441358342305,
+   "wE_median_m_hari": -0.07863568792528511,
+   "wE_p90_abs_m_hari": 15.988670459222702,
+   "n_kejadian_angin_lemah": 126,
+   "n_tahun": 10,
+   "bulan_paling_sering_angin_lemah": 11,
+   "kecepatan_angin_min_bulan": 11
+  },
+  "hu3": {
+   "F_M2": 0.7311745240360228,
+   "aM2_median_m": 0.2561322212907249,
+   "aK1_median_m": 0.2081923161530672,
+   "U_spring_median_ms": 0.07884825911114822,
+   "U_spring_maks_ms": 1.2283309008918255,
+   "S_spring_median": 6.346328166737196,
+   "S_spring_min": 0.4310238719838071,
+   "frac_teraduk_spring": 0.1077703320678391,
+   "frac_teraduk_neap": 0.0,
+   "frac_teraduk_spring_band": [
+    0.09920407979039281,
+    0.12179415622285379
+   ],
+   "frac_teraduk_neap_band": [
+    0.0,
+    0.0
+   ],
+   "frac_teraduk_spring_h_ge_10m": 0.06376379051697025
+  },
+  "flush": {
+   "T_0_100m_hari": 81.42452928398758,
+   "Q_in_0_100m_Sv": 0.6242274651324227,
+   "T_seluruh_hari": 295.80837879828596,
+   "Q_in_seluruh_Sv": 2.033335747710882,
+   "tahun_sec": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  }
+ },
+ "metadata": {
+  "dibuat_utc": "2026-12-08 20:34",
+  "mode_data": "unduh",
+  "drive_id": {
+   "gebco_tomini.nc": "1hvqxjnnW3ZGswJmXYcT2o90LDy83q9vn",
+   "era5/era5_2015.nc": "1dbCEuReBr150LGfQkDxBV6mtH6WWDtX_",
+   "era5/era5_2016_2019.nc": "1EBUX5ND280nL1KfXoxqi8wNlYOKdUkN0",
+   "era5/era5_2020_2022.nc": "15N_Rv2sebJZbB_LHULuCqnfzJmwLsKdY",
+   "era5/era5_2023_2024.nc": "1lQjSQaULBXA0ZvrxeoA6w2pqwOMtpk8v",
+   "glorys/glorys_2015.nc": "1KQgyoA1RxohNGyMPPTfXOfNaNvxL8gjD",
+   "glorys/glorys_2016.nc": "1ZAJZ7yFqOQmP_ffGGtJVqflEeRBmjwLr",
+   "glorys/glorys_2017.nc": "1tH1W2rU0PGDC9HDaLUnOfjlYo_5oRjjn",
+   "glorys/glorys_2018.nc": "17_AovnB5lmvE05BOoSl7FrRYyg0awrHA",
+   "glorys/glorys_2019.nc": "1ijSUjpONxuQgSJWzUvoRQy3FPSWrPG8b",
+   "glorys/glorys_2020.nc": "1D28kHJ5Brl0NByQhfrlfcuox3PUil00K",
+   "glorys/glorys_2021.nc": "1b-tqKzUJiTsP2Ng5nTY6o5mMkmoG_O_b",
+   "glorys/glorys_2022.nc": "1Xiejympm47NW0rsp3BOKMCEmAAvnTx14",
+   "glorys/glorys_2023.nc": "1YFHPmAcYI189b0F2hQlvYrmED0p8F405",
+   "glorys/glorys_2024.nc": "1i33XdgZ7qtY4YswWpiYZZUshDaxXHelA",
+   "glorys/sec_123.0_2015.nc": "1m4qVFFnG5xGXudt4b3zMCtj38SwPWBrr",
+   "glorys/sec_123.0_2016.nc": "1uk9WDwhenMuPLU4OQEWnoGESUwcEI2h8",
+   "glorys/sec_123.0_2017.nc": "1tZ_4Y66YWuGbD114xqaebfREaX09PnMy",
+   "glorys/sec_123.0_2018.nc": "1I6TDxpzmi2_DRzai-B-WHz7e1vW4bAOl",
+   "glorys/sec_123.0_2019.nc": "1yk8ccAonP9X2-ceZ1qme48k3Y0RaS7hm",
+   "glorys/sec_123.0_2020.nc": "1j_gsoWbEsS1y8tGBFae7-KXdxOHtnST0",
+   "glorys/sec_123.0_2021.nc": "1ob0z8lrS9fe_cW_8PqYhf54HuK06j3DC",
+   "glorys/sec_123.0_2022.nc": "1oDF7vc-xHfElHTwHCwuzEeoIK6JchewS",
+   "glorys/sec_123.0_2023.nc": "1fn8UXtwOf41OnRyCk-o87wXQ9LVNdUPa",
+   "glorys/sec_123.0_2024.nc": "1J9wtUlkmnI4MiUK_-AJvXXY8MOu0MXDA",
+   "EOT20/ocean_tides.zip": "1Qog-4yEc3VjPLLoUcXFC4z86aRPrU-Ot"
+  },
+  "parameter": {
+   "MOUTH_LON": 123.0,
+   "BOX_TELUK": {
+    "lon0": 120.5,
+    "lon1": 122.5,
+    "lat0": -0.4,
+    "lat1": 0.4
+   },
+   "BOX_MULUT": {
+    "lon0": 122.6,
+    "lon1": 123.0,
+    "lat0": -0.6,
+    "lat1": 0.4
+   },
+   "SH_CRIT": 2.7,
+   "WEAK_WIND": 3.0,
+   "WEAK_DAYS": 7,
+   "AZ": 0.01,
+   "H_MIN_HU3": 5.0
+  },
+  "GEBCO": {
+   "file": "gebco_tomini.nc",
+   "referensi": "DOI: 10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa",
+   "judul": "The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals"
+  },
+  "GLORYS": {
+   "file": [
+    "glorys_2015.nc",
+    "glorys_2016.nc",
+    "glorys_2017.nc",
+    "glorys_2018.nc",
+    "glorys_2019.nc",
+    "glorys_2020.nc",
+    "glorys_2021.nc",
+    "glorys_2022.nc",
+    "glorys_2023.nc",
+    "glorys_2024.nc"
+   ],
+   "source": "MERCATOR GLORYS12V1",
+   "periode": [
+    "2015-01-01",
+    "2024-12-31"
+   ],
+   "kedalaman_maks_m": 453.9377136230469
+  },
+  "ERA5": {
+   "file": [
+    "era5_2015.nc",
+    "era5_2016_2019.nc",
+    "era5_2020_2022.nc",
+    "era5_2023_2024.nc"
+   ],
+   "periode": [
+    "2015-01-01T00:00",
+    "2024-12-31T18:00"
+   ],
+   "n_waktu": 14612
+  }
+ }
+}

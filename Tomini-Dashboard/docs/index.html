@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teluk Tomini: tenang di permukaan, airnya tetap berganti | Kelompok 15 OSPAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+  <a class="brand" href="#ringkasan" data-p="ringkasan">
+    <span class="brand-name">Teluk Tomini</span>
+    <span class="brand-sub">Kelompok 15, OSPAN</span>
+  </a>
+  <nav id="tabs" aria-label="Panel dashboard">
+    <button data-p="ringkasan" class="on"><i>1</i><span>Ringkasan</span></button>
+    <button data-p="peta"><i>2</i><span>Peta</span></button>
+    <button data-p="stasiun"><i>3</i><span>Stasiun &amp; deret waktu</span></button>
+    <button data-p="prediksi"><i>4</i><span>Prediksi vs hasil</span></button>
+    <button data-p="klaim"><i>5</i><span>Uji klaim</span></button>
+    <button data-p="kalkulator"><i>6</i><span>Bagaimana jika</span></button>
+    <button data-p="skenario"><i>7</i><span>Skenario H8</span></button>
+    <button data-p="metode"><i>8</i><span>Metode &amp; data</span></button>
+  </nav>
+  <p class="rail-foot">Tekan 1–8 untuk pindah panel.</p>
+</aside>
+
+<main>
+<!-- 1 -->
+<section id="ringkasan" class="panel on">
+  <div class="bay">
+    <div class="bay-text">
+      <h1>Tenang di permukaan, tetapi airnya tetap berganti</h1>
+      <p class="q">DKP Gorontalo dan Sulawesi Tengah bertanya: kapan angin lemah berminggu-minggu paling mungkin terjadi, dan di mana keramba di Kepulauan Togean lebih aman?</p>
+      <div class="bay-ctl">
+        <span class="bay-lab">Arus permukaan pada musim</span>
+        <div class="seg dark" id="seasonseg"></div>
+        <p class="bay-read" id="bay-read">Arahkan kursor ke laut untuk membaca arusnya. Klik untuk memeriksa lokasi keramba.</p>
+      </div>
+    </div>
+    <div class="bay-map" id="baymap">
+      <canvas id="bay-bg" aria-hidden="true"></canvas>
+      <canvas id="bay-fx" role="img" aria-label="Peta Teluk Tomini dengan partikel yang bergerak mengikuti arus permukaan rata-rata musiman"></canvas>
+      <canvas id="bay-lb" aria-hidden="true"></canvas>
+      <p class="bay-cap" id="bay-cap"></p>
+    </div>
+  </div>
+  <div class="figs" id="sum-kpi"></div>
+  <div class="split">
+    <article class="prose" id="sum-text"></article>
+    <div>
+      <figure class="mouth">
+        <div class="mouth-head">
+          <figcaption>Pertukaran air di mulut teluk (123° BT)</figcaption>
+          <div class="seg" id="yearseg"></div>
+        </div>
+        <svg id="mouthsvg" viewBox="0 0 560 330" role="img" aria-label="Penampang mulut teluk: aliran masuk di lapisan atas dan keluar di lapisan dalam"></svg>
+        <p class="note" id="mouth-note"></p>
+      </figure>
+      <h2 class="h2 gap">Kalender risiko</h2>
+      <p class="note">Klik bulan untuk melihat rinciannya.</p>
+      <div id="riskcal" class="riskcal"></div>
+      <div id="riskdetail" class="riskdetail"></div>
+      <p class="note" id="sum-count"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="peta" class="panel">
+  <div class="mapstage">
+    <div id="map"></div>
+    <div class="mapbar">
+      <label class="fld">Lapisan peta<select id="layer"></select></label>
+      <div id="timebox" class="fld">
+        <span>Waktu: <b id="tlabel"></b></span>
+        <div class="tline"><button id="play" class="ibtn" aria-label="Putar">▶</button><input type="range" id="tslider" min="0" max="0" value="0" aria-label="Waktu"></div>
+      </div>
+      <label class="fld">Transparansi<input type="range" id="opac" min="0.2" max="1" step="0.05" value="0.85"></label>
+      <div class="chks">
+        <label><input type="checkbox" id="showvec" checked> Arah: partikel arus, panah angin</label>
+        <label><input type="checkbox" id="showpts" checked> Stasiun, kotak, penampang</label>
+      </div>
+      <p id="layerinfo" class="note"></p>
+      <p id="cursor" class="readout">Arahkan kursor ke peta untuk membaca nilai.</p>
+      <p id="missing" class="note"></p>
+    </div>
+    <div class="probe" id="probe">
+      <h3>Cek lokasi keramba</h3>
+      <p class="note">Klik titik mana saja di laut. Semua lapisan data dibaca di titik itu.</p>
+    </div>
+  </div>
+  <div class="split even">
+    <div><h2 class="h2">Lebar dan kedalaman teluk per bujur</h2><div id="lebarchart" class="chart"></div><p class="note" id="lebar-note"></p></div>
+    <div><h2 class="h2">Arus di tengah teluk: altimetri vs GLORYS</h2><div id="slachart" class="chart"></div><p class="note" id="sla-note"></p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="stasiun" class="panel">
+  <div class="sthead">
+    <div class="seg big" id="stseg">
+      <button data-k="bitung" class="on">Pasut Bitung</button>
+      <button data-k="kotak">Tengah teluk</button>
+      <button data-k="mulut">Mulut teluk</button>
+      <button data-k="suhu">Suhu &amp; klorofil</button>
+    </div>
+    <div id="map2"></div>
+  </div>
+  <div id="stview"></div>
+</section>
+
+<!-- 4 -->
+<section id="prediksi" class="panel">
+  <h2 class="h1s">Prediksi H3 dibandingkan dengan hasil data</h2>
+  <p class="lead" id="pred-lead"></p>
+  <div class="seg" id="predfilter">
+    <button data-f="semua" class="on">Semua</button><button data-f="ada">Sudah ada hasil</button><button data-f="meleset">Beda ≥ 2 kali</button><button data-f="kosong">Prediksi belum diisi</button>
+  </div>
+  <table id="predtab" class="tbl"></table>
+  <p class="note" id="pred-note"></p>
+</section>
+
+<!-- 5 -->
+<section id="klaim" class="panel">
+  <h2 class="h1s">Uji klaim</h2>
+  <blockquote class="claim" id="claimq"></blockquote>
+  <div id="verdict" class="verdict"></div>
+  <div id="evidence" class="evlist"></div>
+  <div class="split even">
+    <div><h2 class="h2">Waktu ganti air per lapisan dan musim</h2><div id="flushchart" class="chart"></div><p class="note">Batas bawah: aliran masuk ikut menghitung pusaran yang memotong penampang dua kali.</p></div>
+    <div><h2 class="h2">Transpor netto di mulut teluk per tahun</h2><div id="yearchart" class="chart"></div><p class="note">Negatif = masuk teluk.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="kalkulator" class="panel">
+  <h2 class="h1s">Bagaimana jika?</h2>
+  <div class="calc">
+    <div class="calc-in"><h3>Teraduk pasut atau berlapis?</h3><div class="presets" id="presA"></div><div id="calcA" class="sliders"></div><div id="outA" class="out"></div></div>
+    <div id="calcAchart" class="chart"></div>
+  </div>
+  <div class="calc">
+    <div class="calc-in"><h3>Rotasi bumi dan angin di dekat ekuator</h3><div class="presets" id="presB"></div><div id="calcB" class="sliders"></div><div id="outB" class="out"></div></div>
+    <div id="calcBchart" class="chart"></div>
+  </div>
+  <div class="calc">
+    <div class="calc-in"><h3>Waktu ganti air jika aliran masuk berubah</h3><div id="calcC" class="sliders"></div><div id="outC" class="out"></div></div>
+    <div><p class="note" id="calcsrc"></p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="skenario" class="panel">
+  <h2 class="h1s">Skenario H8</h2>
+  <blockquote class="claim sc" id="h8soal"></blockquote>
+  <div class="split even"><article class="prose" id="h8text"></article><div id="h8chart" class="chart tall"></div></div>
+</section>
+
+<!-- 8 -->
+<section id="metode" class="panel">
+  <h2 class="h1s">Metode dan data</h2>
+  <table id="dstab" class="tbl"></table>
+  <div class="split even">
+    <div><h2 class="h2">Langkah pengolahan</h2><ol id="steps" class="prose steps"></ol></div>
+    <div><h2 class="h2">Keterbatasan</h2><ul id="limits" class="prose"></ul></div>
+  </div>
+  <h2 class="h2">Repositori dan reprodusibilitas</h2>
+  <p class="prose" id="repo"></p>
+  <h2 class="h2">Pembagian kerja</h2>
+  <table class="tbl" id="team"></table>
+</section>
+
+<footer>Semua angka dibaca dari <code>data/derived/</code> di repositori (dibuat oleh <code>scripts/buat_data_dashboard.py</code> dan <code>notebooks/Tomini_B3_hitungan.ipynb</code>); tidak ada angka hasil yang diketik tangan. <span id="buildinfo"></span></footer>
+</main>
+</div>
+<script src="narrative.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

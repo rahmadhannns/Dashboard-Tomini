@@ -1,0 +1,7 @@
+no,hitungan,rumus,satuan,masukan,hasil,catatan
+1,h/U³ seluruh teluk,S = log10(h/U³); U ≈ a·√(g/h),"S tanpa satuan (h: m, U: m/s)","EOT20 (M2,S2,K1,O1) + GEBCO_2026","median S spring = 6.3; luas teluk teraduk: spring 10.8% (yang h ≥ 10 m: 6.4%), neap 0.0% (ambang 2.7)","U dari pendekatan progresif, bukan arus model"
+2,N² dan MLD musiman,"N² = −(g/ρ)∂ρ/∂z; MLD: Δσθ = 0,03 kg/m³ dari 10 m",N²: s⁻²; MLD: m,"GLORYS12 harian (thetao, so, mlotst)","MLD 12–18 m (min bulan 11, maks bulan 7); termoklin ≈ 50 m; N² maks ≈ 6.3e-04 s⁻²","reanalisis, belum divalidasi dengan profil in situ di dalam teluk"
+3,"R di 0,5° LS vs lebar teluk","R = c/|f|, f = 2Ω sin φ; R_eq = √(c/β)",km,"c dari GLORYS (dua lapis), lebar dari GEBCO",c = 1.65 m/s; R = 1297 km; R_eq = 269 km; lebar ≈ 154 km (R/lebar ≈ 8×),rumus bidang-f tidak berlaku dekat ekuator
+4,Transpor Ekman dan w_E,M = τ/(ρ₀f); w_E = (1/ρ₀)·curl(τ/f); τ = ρ_a C_D |U|U,M: m²/s; w_E: m/hari,"ERA5 u10, v10 tiap 6 jam","τ musiman maks = 0.012 N/m² (JJA); M di 0,5° = 9.0 m²/s vs 0.6 m²/s di 8°; D_E(0,5°) ≈ 394 m",M dan D_E membesar tak terbatas saat f→0: teori Ekman gagal
++,Angin lemah ≥ 7 hari,rata-rata harian < 3.0 m/s selama ≥ 7 hari,kejadian,ERA5,126 kejadian dalam 10 tahun; paling sering bulan 11,"ambang dipilih kelompok, uji sensitivitas 2–4 m/s"
++,Waktu ganti air,T = V / Q_masuk,hari,"GEBCO (V) + GLORYS penampang 123,0° BT (Q)",0–100 m: T ≈ 81 hari (Q_masuk 0.62 Sv); seluruh kolom: T ≈ 296 hari,"batas bawah, Q_masuk termasuk resirkulasi"

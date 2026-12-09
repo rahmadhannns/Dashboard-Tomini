@@ -1,0 +1,16 @@
+besaran,satuan,prediksi_H3,hasil,catatan
+Kedalaman rata-rata teluk,m,,{c.geom.kedalaman_rata2_m:0},GEBCO_2026; badan air di barat 123° BT
+Lebar teluk (median),km,,{c.geom.lebar_median_km:0},GEBCO_2026; pantai ke pantai
+log10(h/U³) median teluk saat spring,–,,{h.hu3.S_spring_median:1},U dari elevasi EOT20; ambang teraduk ≈ 2.7
+Luas teluk teraduk pasut saat spring,%,,{pct:h.hu3.frac_teraduk_spring:1},
+Kedalaman lapisan campuran (min–maks),m,,{h.strat.mld_min_m:0}–{h.strat.mld_maks_m:0},GLORYS; Δσθ = 0.03 dari 10 m
+Kedalaman termoklin,m,,{h.strat.termoklin_rata2_m:0},kedalaman N² maksimum
+N² maksimum,s⁻²,,{sci:h.strat.N2_maks_rata2_s2},
+Kecepatan gelombang baroklinik mode-1 c,m/s,,{h.R.c_ms:2},model dua lapis dari profil GLORYS
+Radius deformasi R di 0.5° LS,km,,{h.R.R_km:0},rumus bidang-f; tidak berlaku dekat ekuator
+Radius deformasi ekuator R_eq,km,,{h.R.R_eq_km:0},√(c/β)
+Transpor Ekman di 0.5° LS,m²/s,,{h.ekman.M_05_m2s:1},membesar tak terbatas saat f → 0
+Kedalaman lapisan Ekman di 0.5° LS,m,,{h.ekman.DE_05_m:0},A_z = 0.01 m²/s (asumsi)
+Arah arus permukaan DJF di tengah teluk,m/s (u),ke barat (timur ke barat),{c.arus.DJF.u_rata2_ms:3},u positif = ke timur; prediksi dari tabel lama kelompok
+Waktu ganti air 0–100 m,hari,,{c.flush.0-100m|tahunan.T_hari:0},batas bawah
+Aliran masuk di mulut teluk (seluruh kolom),Sv,,{c.flush.seluruh|tahunan.Q_masuk_Sv:2},GLORYS 2015–2024

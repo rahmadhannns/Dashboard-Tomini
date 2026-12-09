@@ -1,0 +1,72 @@
+{
+ "dibuat_utc": "2026-12-09 02:58",
+ "notebook": "notebooks/Tomini_D4_D5_SST_klorofil.ipynb",
+ "sst_sumber": "NOAA OISST v2.1 AVHRR-only, rata-rata bulanan 0,25° (https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.mean.nc)",
+ "chl_sumber": "NOAA S-NPP VIIRS science quality, klorofil-a bulanan 4 km (https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPVIIRSSQchlaMonthly)",
+ "wilayah": {
+  "teluk": {
+   "lon": [
+    120.0,
+    123.0
+   ],
+   "lat": [
+    -1.0,
+    0.5
+   ],
+   "nama": "Teluk Tomini (barat mulut 123° BT)"
+  },
+  "kotak_tengah": {
+   "lon": [
+    120.5,
+    122.5
+   ],
+   "lat": [
+    -0.4,
+    0.4
+   ],
+   "nama": "Kotak tengah teluk"
+  },
+  "togean": {
+   "lon": [
+    121.3,
+    122.4
+   ],
+   "lat": [
+    -0.7,
+    -0.1
+   ],
+   "nama": "Sekitar Kepulauan Togean"
+  },
+  "laut_maluku": {
+   "lon": [
+    124.0,
+    125.5
+   ],
+   "lat": [
+    -0.8,
+    0.4
+   ],
+   "nama": "Laut Maluku, di luar mulut teluk"
+  },
+  "laut_sulawesi": {
+   "lon": [
+    120.5,
+    123.5
+   ],
+   "lat": [
+    1.5,
+    3.0
+   ],
+   "nama": "Laut Sulawesi, di utara lengan utara"
+  }
+ },
+ "klimatologi": [
+  1991,
+  2020
+ ],
+ "periode": [
+  2015,
+  2024
+ ],
+ "catatan": "OISST 0,25° (≈ 28 km) dan VIIRS 4 km tidak melihat teluk kecil di Togean. Tren memakai regresi linear anomali bulanan; selang 95% belum dikoreksi autokorelasi."
+}

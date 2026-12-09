@@ -1,0 +1,21 @@
+Dibuat (UTC): 2026-12-06 17:35
+
+D1 STASIUN PASUT
+  Stasiun: Bitung (UHSLC 33), lat 1.433, lon 125.2
+  Sumber: University of Hawaii Sea Level Center (UHSLC), data per jam
+  File: h033a.csv, h033.csv
+  Rekaman terbaca: 1986-12-14 06:00:00 s/d 2026-10-31 23:00:00
+  Periode dianalisis: 2015-01-01 00:00:00 s/d 2024-12-31 23:00:00
+  QC: 0 titik sensor macet, 0 spike dibuang; kelengkapan akhir 83.2%
+  Jendela validasi: 2015-11-23 03:00:00 s/d 2016-11-22 02:00:00
+  Tanggal unduh: (ISI MANUAL)
+
+D2 MODEL PASUT
+  Model: EOT20 (Hart-Davis dkk. 2021), versi final, DOI 10.17882/79489 (SEANOE)
+  Titik model: lat 1.433, lon 125.2
+  Periode prediksi: 2015-01-01 00:00 s/d 2024-12-31 23:00, interval 1 jam, UTC
+  Tanggal unduh: (ISI MANUAL)
+
+HASIL VALIDASI: RSS = 2.90 cm; korelasi per jam = 0.970; RMSE = 8.8 cm; Formzahl stasiun = 0.49, model = 0.42
+
+VERSI PUSTAKA: eo-tides 0.10.4, pyTMD 2.2.9.1, utide 0.4.0, pandas 2.2.3, numpy 2.4.6, xarray 2025.12.0

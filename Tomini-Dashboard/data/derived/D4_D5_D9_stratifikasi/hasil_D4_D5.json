@@ -1,0 +1,133 @@
+{
+ "metadata": {
+  "dibuat_utc": "2026-12-09 02:58",
+  "notebook": "notebooks/Tomini_D4_D5_SST_klorofil.ipynb",
+  "sst_sumber": "NOAA OISST v2.1 AVHRR-only, rata-rata bulanan 0,25° (https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.mean.nc)",
+  "chl_sumber": "NOAA S-NPP VIIRS science quality, klorofil-a bulanan 4 km (https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPVIIRSSQchlaMonthly)",
+  "wilayah": {
+   "teluk": {
+    "lon": [
+     120.0,
+     123.0
+    ],
+    "lat": [
+     -1.0,
+     0.5
+    ],
+    "nama": "Teluk Tomini (barat mulut 123° BT)"
+   },
+   "kotak_tengah": {
+    "lon": [
+     120.5,
+     122.5
+    ],
+    "lat": [
+     -0.4,
+     0.4
+    ],
+    "nama": "Kotak tengah teluk"
+   },
+   "togean": {
+    "lon": [
+     121.3,
+     122.4
+    ],
+    "lat": [
+     -0.7,
+     -0.1
+    ],
+    "nama": "Sekitar Kepulauan Togean"
+   },
+   "laut_maluku": {
+    "lon": [
+     124.0,
+     125.5
+    ],
+    "lat": [
+     -0.8,
+     0.4
+    ],
+    "nama": "Laut Maluku, di luar mulut teluk"
+   },
+   "laut_sulawesi": {
+    "lon": [
+     120.5,
+     123.5
+    ],
+    "lat": [
+     1.5,
+     3.0
+    ],
+    "nama": "Laut Sulawesi, di utara lengan utara"
+   }
+  },
+  "klimatologi": [
+   1991,
+   2020
+  ],
+  "periode": [
+   2015,
+   2024
+  ],
+  "catatan": "OISST 0,25° (≈ 28 km) dan VIIRS 4 km tidak melihat teluk kecil di Togean. Tren memakai regresi linear anomali bulanan; selang 95% belum dikoreksi autokorelasi."
+ },
+ "hasil": {
+  "sst": {
+   "periode": [
+    2015,
+    2024
+   ],
+   "teluk_rata2_C": 29.96,
+   "pembanding": "laut_maluku",
+   "pembanding_rata2_C": 29.27,
+   "selisih_rata2_C": 0.69,
+   "selisih_sd_C": 0.55,
+   "selisih_bulan_hangat_C": 0.43,
+   "frac_bulan_teluk_lebih_hangat": 0.908,
+   "selisih_vs_laut_sulawesi_C": 0.29,
+   "togean_rata2_C": 30.03,
+   "bulan_hangat_klim": [
+    5,
+    4,
+    11
+   ],
+   "teluk_maks_C": 30.86,
+   "teluk_maks_bulan": "2016-04",
+   "mmm_C": 30.01,
+   "bulan_mmm": 4,
+   "ambang_C": 31.01,
+   "n_bulan_lewat_ambang": 0,
+   "bulan_lewat_ambang": [],
+   "n_bulan_lewat_mmm": 53,
+   "anomali_maks_C": 1.05,
+   "tren_1982_C_per_dekade": 0.157,
+   "tren_1982_ci95": 0.023,
+   "tren_1982_pembanding_C_per_dekade": 0.25,
+   "tren_periode_C_per_dekade": 0.37,
+   "tren_periode_ci95": 0.18,
+   "tahun_awal_tren": 1982,
+   "tahun_akhir_tren": 2024
+  },
+  "chl": {
+   "teluk_median_mgm3": 0.142,
+   "teluk_tengah_median_mgm3": 0.138,
+   "teluk_pesisir_median_mgm3": 0.213,
+   "togean_median_mgm3": 0.14,
+   "pembanding_median_mgm3": 0.162,
+   "bulan_maks_teluk": 1,
+   "bulan_min_teluk": 6,
+   "frac_pesisir_lebih_1": 0.051,
+   "cakupan_bulan_teluk": 1.0
+  },
+  "klaim_rawan": {
+   "status": "part",
+   "kata": "didukung sebagian",
+   "a_teluk_lebih_hangat": true,
+   "b_ada_bulan_stres_panas": false,
+   "aturan": "(a) selisih teluk − Laut Maluku ≥ 0,2 °C; (b) ≥ 1 bulan rata-rata teluk > MMM 1991–2020 + 1 °C",
+   "kalimat": "Pemanasan didukung sebagian oleh data SST satelit. Pada 2015–2024 permukaan teluk rata-rata 30,0 °C, lebih hangat 0,69 °C dibanding Laut Maluku di luar mulut teluk; pada bulan-bulan terhangat selisihnya 0,43 °C. Rata-rata bulanan teluk melewati ambang stres panas 31,0 °C (rata-rata bulan terhangat 1991–2020 ditambah 1 °C) tidak sekali pun. Bulan terpanas April 2016 (30,9 °C)."
+  },
+  "kalimat_ringkas": "Pada 2015–2024 permukaan teluk rata-rata 30,0 °C, lebih hangat 0,69 °C dibanding Laut Maluku di luar mulut teluk; pada bulan-bulan terhangat selisihnya 0,43 °C. Rata-rata bulanan teluk melewati ambang stres panas 31,0 °C (rata-rata bulan terhangat 1991–2020 ditambah 1 °C) tidak sekali pun. Bulan terpanas April 2016 (30,9 °C). Sejak 1982 permukaan teluk menghangat 0,16 ± 0,02 °C per dekade (Laut Maluku 0,25 °C per dekade). Klorofil-a di tengah teluk rendah (median 0,14 mg/m³) dan lebih tinggi di pesisir (0,21 mg/m³); klorofil menunjukkan kesuburan, bukan pencemaran.",
+  "kalimat_pendek": "Permukaan teluk rata-rata 0,7 °C lebih hangat daripada Laut Maluku, dan tidak pernah melewati ambang stres panas pada 2015–2024."
+ }
+}
