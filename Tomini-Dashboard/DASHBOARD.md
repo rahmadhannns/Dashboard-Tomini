@@ -32,4 +32,11 @@ Folder `data/derived/D4_D5_D9_stratifikasi/` harus berisi file hasil notebook D4
 
 ## Membuat ulang data dashboard
 - `python scripts/buat_data_dashboard.py` (butuh numpy, pandas, xarray, scipy, netCDF4) membuat `data/derived/dashboard/*.json` dari data turunan di repo.
+- `python scripts/buat_analisis_tambahan.py` (butuh numpy, pandas, scipy) membuat `data/derived/dashboard/tambahan.json`: spektrum dan lag-korelasi (panel 3, tombol "Spektrum & lag") serta tabel B4 Tomini vs teluk dangkal (panel 5). Teluk pembanding diisi dengan `notebooks/Teluk_pembanding_B4.ipynb`, lalu `teluk_pembanding.csv` diunggah ke `data/derived/B3_hitungan/`.
 - `python scripts/buat_peta_dasar.py` (butuh numpy, scipy, Pillow) membuat peta dasar dari GEBCO: `isobat.png`, `darat.png`, `pantai.png`, `peta_dasar.json` di `data/derived/dashboard/`.
+
+## Notebook tambahan (Colab, hasil langsung ke Google Drive)
+- `notebooks/Unduh_GLORYS_penuh_Tomini.ipynb`: GLORYS bulanan sampai dasar → `data/derived/D6_D3_glorys_sirkulasi/glorys_penuh/`.
+- `notebooks/SST_MUR_Tomini_2015_2024.ipynb`: SST NASA MUR (D4 sesuai kartu), 2015–2024.
+- `notebooks/Fluks_panas_ERA5_Tomini.ipynb`: fluks panas ERA5 (D7), budget panas lapisan campuran, komposit angin lemah.
+Setelah hasilnya disalin ke repo, jalankan `python scripts/buat_analisis_tambahan.py`.
