@@ -91,10 +91,10 @@ window.NARR = {
     "Pengukuran lapangan yang diperlukan: CTD dan oksigen terlarut di lokasi keramba, dan ADCP di selat-selat Togean.",
   ],
   team: [
-    ["(nama anggota 1)", "D1–D2 pasut, validasi EOT20"],
-    ["(nama anggota 2)", "D3, D6 GLORYS, sirkulasi dan transpor"],
-    ["(nama anggota 3)", "D4, D5, D9 SST, klorofil, Argo"],
-    ["(nama anggota 4)", "D7, D8 ERA5 dan batimetri"],
-    ["(semua)", "Hitungan B3, analisis B4, rekomendasi B5, dashboard"],
+    ["Catur Anggoro (12924072", "D1–D2 pasut, validasi EOT20"],
+    ["Anisa Yulinar Putri (12924063)", "D3, D6 GLORYS, sirkulasi dan transpor"],
+    ["Najna Janr Mardeya L. B. (12924066)", "D4, D5, D9 SST, klorofil, Argo"],
+    ["Lexa Alexandra Az Zukhruf (12924019)", "D7, D8 ERA5 dan batimetri"],
+    ["M. Rahmadhany Ajie Saputra (12923081)", "Hitungan B3, analisis B4, rekomendasi B5, dashboard"],
   ],
 };
