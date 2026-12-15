@@ -8,10 +8,10 @@ window.NARR = {
   repo: "rahmadhannns/Tomini-Dashboard",
 
   summary: `
-<p>Teluk ini sangat dalam, rata-rata {c.geom.kedalaman_rata2_m:0} m dan sampai {c.geom.kedalaman_maks_m:0} m. Pasang surutnya lemah dibanding kedalaman itu, sehingga hanya {pct:h.hu3.frac_teraduk_spring:0} luas teluk yang teraduk sampai dasar oleh pasut. Sisanya berlapis: air hangat di atas, air dingin di bawah. Lapisan hangat di atas hanya setebal {h.strat.mld_min_m:0}–{h.strat.mld_maks_m:0} m.</p>
-<p>Meski begitu, lewat mulut teluk di timur masuk sekitar {c.flush.seluruh|tahunan.Q_masuk_Sv:1} juta m³ air per detik, dan jumlah yang sama keluar lagi. Air 100 m teratas tergantikan dalam sekitar {c.flush.0-100m|tahunan.T_hari:0} hari (paling cepat {c.flush.0-100m|min.T_hari:0} hari pada {musim:c.flush.0-100m|min.musim}). Air masuk lewat lapisan atas dan keluar lewat lapisan dalam, setiap tahun dari {c.netto_tahunan.tahun_awal:0} sampai {c.netto_tahunan.tahun_akhir:0}.</p>
-<p><b>Kapan paling berisiko?</b> Angin di atas teluk umumnya lemah, rata-rata {c.angin.rata2_ms:1} m/s. Masa angin lemah lebih dari seminggu paling sering terjadi pada bulan {bulan:c.angin.top1} dan {bulan:c.angin.top2}, saat peralihan musim, dan paling jarang pada bulan {bulan:c.angin.bulan_min}. {c.angin.kalimat_ketahanan} Lapisan atas paling tipis pada bulan {bulan:h.strat.bulan_mld_min}. {opt:d.kalimat_pendek} Saat angin lemah, panas menumpuk di permukaan dan oksigen lambat sampai ke bawah.</p>
-<p><b>Di mana lebih aman?</b> Di perairan yang masih teraduk pasut (warna merah pada peta h/U³): paparan dangkal di pinggir teluk dan di sekitar Kepulauan Togean, tempat sekitar {pct:c.togean.frac_teraduk_spring:0} perairannya teraduk saat pasut purnama dan bulan baru. Pilih sisi pulau yang terbuka ke teluk, bukan teluk kecil yang tertutup. Saat pasut perbani tidak ada bagian teluk yang teraduk pasut ({pct:h.hu3.frac_teraduk_neap:0}), jadi waspadai angin lemah yang datang bersamaan dengan pasut perbani.</p>
+<p>Teluk ini sangat dalam, rata-rata {c.geom.kedalaman_rata2_m:0} m dan sampai {c.geom.kedalaman_maks_m:0} m. Arus pasutnya sangat lemah, median hanya {h.hu3.U_spring_median_ms:3} m/s, sehingga tidak ada satu pun bagian teluk yang teraduk sampai dasar oleh pasut. Seluruh teluk berlapis: air hangat di atas, air dingin di bawah. Lapisan hangat di atas hanya setebal {h.strat.mld_min_m:0}–{h.strat.mld_maks_m:0} m.</p>
+<p>Meski begitu, lewat mulut teluk di timur masuk sekitar {c.flush.seluruh|tahunan.Q_masuk_Sv:1} juta m³ air per detik, dan jumlah yang sama keluar lagi. Air 100 m teratas tergantikan dalam sekitar {c.flush.0-100m|tahunan.T_hari:0} hari. Air masuk lewat lapisan atas dan keluar lewat lapisan dalam, setiap tahun dari {c.netto_tahunan.tahun_awal:0} sampai {c.netto_tahunan.tahun_akhir:0}. Jadi airnya berganti, tetapi lewat sirkulasi teluk, bukan lewat pengadukan pasut.</p>
+<p><b>Kapan paling berisiko?</b> Angin di atas teluk umumnya lemah, rata-rata {c.angin.rata2_ms:1} m/s. Masa angin lemah lebih dari seminggu paling sering terjadi pada bulan {bulan:c.angin.top1} dan {bulan:c.angin.top2}, saat peralihan musim. Bulan {bulan:c.angin.top2} paling rawan karena bertepatan dengan arus permukaan terlemah sepanjang tahun ({c.arus.MAM.laju_rata2_ms:3} m/s) dan pergantian air lapisan 0–50 m terlambat ({c.flush.0-50m|maks.T_hari:0} hari). Lapisan atas paling tipis pada bulan {bulan:h.strat.bulan_mld_min}. {opt:d.kalimat_pendek} Saat itu panas menumpuk di permukaan dan oksigen lambat turun.</p>
+<p><b>Di mana lebih aman?</b> Karena pengadukan pasut tidak terjadi di mana pun, lokasi keramba tidak bisa dipilih dari peta h/U³. Yang membedakan adalah seberapa terbuka suatu titik terhadap sirkulasi teluk: pilih sisi pulau yang menghadap perairan terbuka, hindari teluk kecil yang tertutup. Batasnya jelas: sel model kami sekitar 8 km, terlalu kasar untuk membedakan antar-teluk kecil di Togean. Penentuan titik keramba menuntut pengukuran suhu dan oksigen di lapangan.</p>
 <p><b>Saran:</b> pada bulan {bulan:c.angin.top1} dan {bulan:c.angin.top2}, kurangi kepadatan ikan dan pakan, dan ukur suhu serta oksigen di keramba setiap hari saat angin tenang.</p>`,
 
   /* klaim dipecah per bagian; statusnya dihitung dari data di app.js */
@@ -21,13 +21,13 @@ window.NARR = {
     {k: "rawan", t: "sehingga rawan pemanasan dan pencemaran."},
   ],
   verdict: {badge: "BENAR SEBAGIAN", color: "#b26b00",
-    text: `Bagian <b>"tenang"</b>: hanya {pct:h.hu3.frac_teraduk_spring:0} luas teluk yang teraduk pasut saat spring, dan lapisan campuran di tengah teluk hanya {h.strat.mld_min_m:0}–{h.strat.mld_maks_m:0} m. Bagian <b>"hampir tidak berganti"</b> tidak didukung: lewat mulut teluk keluar-masuk {c.flush.seluruh|tahunan.Q_masuk_Sv:1} Sv air, dan 100 m teratas tergantikan dalam sekitar {c.flush.0-100m|tahunan.T_hari:0} hari. Bagian <b>"rawan pemanasan dan pencemaran"</b>: {d.klaim_rawan.kalimat} Pencemaran tidak bisa diuji karena tidak ada data kualitas air. Lapisan atas yang tipis dan angin yang sering lemah membuat risiko panas paling besar di teluk-teluk kecil yang tertutup saat angin lemah.`},
+    text: `Bagian <b>"tenang"</b> didukung penuh: dengan arus pasut TPXO9, median log₁₀(h/U³) = {h.hu3.S_spring_median:1} jauh di atas ambang teraduk 2,7, dan tidak ada satu pun titik teluk yang teraduk pasut sampai dasar. Lapisan campuran di tengah teluk hanya {h.strat.mld_min_m:0}–{h.strat.mld_maks_m:0} m. Bagian <b>"hampir tidak berganti"</b> tidak didukung: lewat mulut teluk keluar-masuk {c.flush.seluruh|tahunan.Q_masuk_Sv:1} Sv air, dan 100 m teratas tergantikan dalam sekitar {c.flush.0-100m|tahunan.T_hari:0} hari. Bagian <b>"rawan pemanasan dan pencemaran"</b>: {d.klaim_rawan.kalimat} Pencemaran tidak bisa diuji karena tidak ada data kualitas air. Lapisan atas yang tipis dan angin yang sering lemah membuat risiko panas paling besar di teluk-teluk kecil yang tertutup saat angin lemah.`},
 
   evidence: [
     {k: "berganti", t: "Airnya berganti, tidak diam", go: ["stasiun", "mulut"],
      b: `Aliran masuk di mulut teluk (123,0° BT): {c.flush.seluruh|tahunan.Q_masuk_Sv:2} Sv, keluar {c.flush.seluruh|tahunan.Q_keluar_Sv:2} Sv (rata-rata {c.netto_tahunan.tahun_awal:0}–{c.netto_tahunan.tahun_akhir:0}). Waktu ganti air 0–100 m: {c.flush.0-100m|min.T_hari:0}–{c.flush.0-100m|maks.T_hari:0} hari; seluruh kolom: {c.flush.seluruh|tahunan.T_hari:0} hari.`},
     {k: "tenang", t: "Tenang: pasut terlalu lemah untuk mengaduk", go: ["peta", "hu3s"],
-     b: `Median log₁₀(h/U³) saat spring: {h.hu3.S_spring_median:1} (ambang teraduk ≈ 2,7). Luas teluk yang teraduk: {pct:h.hu3.frac_teraduk_spring:1} saat spring dan {pct:h.hu3.frac_teraduk_neap:1} saat neap. Tunggang pasut di Bitung saat spring ≈ {c.pasut.tunggang_spring_cm:0} cm.`},
+     b: `Median log₁₀(h/U³): {h.hu3.S_spring_median:1}, nilai terendah di seluruh teluk {h.hu3.S_spring_min:1}; ambang teraduk 2,7. Tidak ada titik yang teraduk ({pct:h.hu3.frac_teraduk_spring:1}). Arus pasut M2 median {h.hu3.U_spring_median_ms:3} m/s, paling kencang {h.hu3.U_spring_maks_ms:2} m/s di tepian dangkal. Dengan definisi U maksimum 29,53 hari hasilnya sama ({pct:h.hu3.frac_teraduk_Umax:1}). Tunggang pasut di Bitung saat purnama ≈ {c.pasut.tunggang_spring_cm:0} cm.`},
     {k: "tenang", t: "Berlapis dan tipis di atas", go: ["peta", "mld"],
      b: `Lapisan campuran di tengah teluk {h.strat.mld_min_m:0}–{h.strat.mld_maks_m:0} m; termoklin rata-rata di {h.strat.termoklin_rata2_m:0} m dengan N² maksimum ≈ {sci:h.strat.N2_maks_rata2_s2} s⁻². Lapisan atas yang tipis cepat panas saat angin lemah.`},
     {k: "berganti", t: "Pertukaran terjadi di lapisan atas", go: ["klaim", null],
@@ -61,8 +61,8 @@ window.NARR = {
   },
 
   datasets: [
-    ["D1", "Stasiun pasut", "UHSLC, stasiun 33 Bitung (1,433° LU; 125,2° BT), data per jam", "2015–2024", "Ada, di luar teluk"],
-    ["D2", "Model pasut", "EOT20 (Hart-Davis dkk., 2021), DOI 10.17882/79489", "konstanta harmonik", "Ada"],
+    ["D1", "Stasiun pasut", "UHSLC ERDDAP / GESLA global_hourly_gesla, stasiun 33 Bitung (1,438° LU; 125,19° BT), per jam. Stasiun terdekat berikutnya lebih jauh: Bajor 488 km, Lungsurannaga 502 km (lihat D1_candidate_stations.csv)", "2015–2024, kelengkapan 83,2%", "Ada, 415 km di luar teluk"],
+    ["D2", "Model pasut", "TPXO9-atlas-v5-nc (elevasi dan arus, 15 konstituen, sel 1/30°) lewat pyTMD 3.1.0; EOT20 (DOI 10.17882/79489) sebagai pembanding elevasi", "konstanta harmonik; arus direkonstruksi per jam", "Ada"],
     ["D3", "Altimetri", "CMEMS SEALEVEL_GLO_PHY_L4_MY_008_047, cmems_obs-sl_glo_phy-ssh_my_allsat-l4-duacs-0.125deg_P1D", "2015–2024 harian", "Ada"],
     ["D4", "SST", "NOAA OISST v2.1 bulanan 0,25° (NOAA PSL, OPeNDAP); pengganti OSTIA CMEMS yang hasilnya tidak ada di repo", "1982–2024 bulanan (klimatologi 1991–2020)", "{d.status_data}"],
     ["D5", "Klorofil-a", "NOAA S-NPP VIIRS science quality, bulanan 4 km (NOAA CoastWatch ERDDAP); pengganti klorofil CMEMS", "2015–2024 bulanan", "{d.status_data}"],
@@ -73,15 +73,17 @@ window.NARR = {
   ],
   steps: [
     "Unduh data D1–D9 untuk kotak 120–123,5° BT, 1° LS–1° LU (domain kartu kasus), periode 2015–2024. Metadata unduhan dicatat di tiap notebook.",
-    "QC stasiun Bitung (celah, sensor macet, lonjakan) dan validasi EOT20 terhadap analisis harmonik stasiun (notebook D1_D2).",
+    "QC stasiun Bitung (celah, lonjakan, flag GESLA) dan validasi TPXO9 terhadap analisis harmonik UTide stasiun: korelasi per jam 0,990 pada lag nol, rasio amplitudo M2 1,11 (notebook D1_D2_TPXO9).",
     "Arus permukaan musiman, deret waktu di kotak tengah teluk, dan transpor di mulut teluk dari GLORYS harian (notebooks/tomini_sirkulasi.ipynb).",
     "Hitungan wajib B3 (notebooks/Tomini_B3_hitungan.ipynb): geometri teluk, N² dan lapisan campuran, radius deformasi, transpor Ekman dan w_E, angin lemah, h/U³, dan waktu ganti air.",
     "SST dan klorofil (notebooks/Tomini_D4_D5_SST_klorofil.ipynb): rata-rata wilayah, klimatologi 1991–2020, ambang stres panas, tren sejak 1982, dan peta musiman. Notebook ini mengunduh data NOAA sendiri tanpa akun.",
     "scripts/buat_data_dashboard.py mengubah data turunan menjadi JSON untuk dashboard. Dashboard membaca JSON dan CSV itu langsung dari repositori.",
   ],
   limits: [
-    "Stasiun pasut terdekat yang datanya lengkap (Bitung) berada di Laut Maluku, di luar teluk; EOT20 dipakai untuk pasut di dalam teluk.",
-    "Arus pasut untuk h/U³ didekati dari elevasi EOT20 dengan U ≈ a√(g/h), bukan dari model arus; di selat sempit nilai sebenarnya bisa beberapa kali lebih besar.",
+    "Stasiun pasut terdekat yang datanya lengkap (Bitung) berada 415 km di luar teluk, di Laut Maluku; alternatif terdekat lebih jauh lagi (Bajor 488 km, Lungsurannaga 502 km). Pasut di dalam teluk memakai TPXO9, divalidasi di Bitung.",
+    "Arus pasut untuk h/U³ memakai amplitudo M2 dari TPXO9-atlas-v5 (sel ≈ 1/30°, sekitar 3,7 km) dengan batimetri GEBCO_2026. Selat sempit di Togean lebih kecil daripada sel model, sehingga arus di situ kemungkinan diremehkan.",
+    "Purnama dan perbani belum dipisahkan. U dihitung dari satu amplitudo M2, jadi kontras purnama–perbani belum diuji.",
+    "Pendekatan lama U ≈ a√(g/h) memberi 10,8% luas teluk teraduk; arus model memberi 0%. Selisih ini dibahas di B4 sebagai batas pendekatan gelombang panjang progresif di teluk dalam.",
     "Tidak ada profil Argo di dalam teluk; N² dan lapisan campuran memakai GLORYS (reanalisis), yang belum divalidasi dengan pengukuran di Togean.",
     "Rumus Coriolis biasa (R = c/f, transpor Ekman, arus geostrofik) tidak berlaku di dekat ekuator; angkanya ditampilkan untuk menunjukkan kegagalan itu.",
     "Aliran masuk di penampang mulut teluk termasuk pusaran yang memotong penampang dua kali, sehingga waktu ganti air adalah batas bawah.",
@@ -91,7 +93,7 @@ window.NARR = {
     "Pengukuran lapangan yang diperlukan: CTD dan oksigen terlarut di lokasi keramba, dan ADCP di selat-selat Togean.",
   ],
   team: [
-    ["Catur Anggoro (12924072)", "D1–D2 pasut, validasi EOT20"],
+    ["Catur Anggoro (12924072)", "D1–D2 pasut, TPXO9, validasi harmonik, h/U³"],
     ["Anisa Yulinar Putri (12924063)", "D3, D6 GLORYS, sirkulasi dan transpor"],
     ["Najna Janr Mardeya L. B. (12924066)", "D4, D5, D9 SST, klorofil, Argo"],
     ["Lexa Alexandra Az Zukhruf (12924019)", "D7, D8 ERA5 dan batimetri"],
