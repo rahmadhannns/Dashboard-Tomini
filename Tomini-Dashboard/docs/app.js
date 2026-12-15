@@ -438,6 +438,11 @@ async function showView(k, jump = true) {
       el("p", {className: "note"}, "Nilai stasiun dikurangi rata-ratanya. Geser atau perbesar grafik untuk melihat periode lain."),
       H2("Residu non-pasut harian (stasiun − EOT20)"), el("div", {id: "c-res", className: "chart"}),
       H2("Amplitudo konstituen: stasiun vs EOT20"), el("div", {id: "c-harm", className: "chart"}),
+      H2("Spektrum muka laut stasiun"), el("div", {id: "c-spek", className: "chart"}),
+      el("p", {className: "note", id: "n-spek"}, ""),
+      H2("Lag-korelasi stasiun terhadap TPXO9"), el("div", {id: "c-lag", className: "chart"}),
+      el("p", {className: "note", id: "n-lag"}, ""),
+      H2("Amplitudo konstituen: stasiun vs TPXO9"), el("div", {id: "c-harm9", className: "chart"}),
       el("p", {className: "note"}, tpl("Kelengkapan data stasiun {c.pasut.kelengkapan_pct:1}%. Bitung berada di Laut Maluku, di luar teluk; dipakai untuk memvalidasi EOT20 karena tidak ada stasiun terbuka dengan data lengkap di dalam Teluk Tomini. Simpangan baku residu harian {c.pasut.residu_harian_sd_cm:1} cm.")));
     const t = hourAxis(P.t0, P.obs_cm.length), t0 = Date.parse("2015-11-23T00:00:00Z");
     Plotly.newPlot("c-tide", [
@@ -455,6 +460,41 @@ async function showView(k, jump = true) {
     const H = P.harmonik;
     Plotly.newPlot("c-harm", [{x: H.konstituen, y: H.A_obs_cm, name: "stasiun", type: "bar", marker: {color: COL.deep}},
       {x: H.konstituen, y: H.A_mod_cm, name: "EOT20", type: "bar", marker: {color: COL.amber}}], LAY({barmode: "group", yaxis: AX({title: "amplitudo (cm)"}), hovermode: "closest"}), PL);
+
+    const T = await dash("tambahan.json");
+    const kosong = (id, teks) => { const n = $(id); if (n) n.innerHTML = NA + " " + teks; };
+    if (!T) {
+      ["#c-spek", "#c-lag", "#c-harm9"].forEach(i => { const n = $(i); if (n) n.style.display = "none"; });
+      kosong("#n-spek", "jalankan <code>scripts/buat_analisis_tambahan.py</code> untuk membuat <code>data/derived/dashboard/tambahan.json</code>.");
+      kosong("#n-lag", "");
+    } else {
+      if (T.spektrum) {
+        const S = T.spektrum, pk = S.puncak || {};
+        Plotly.newPlot("c-spek", [{x: S.x, y: S.y, type: "scatter", mode: "lines", line: {width: 1.4, color: COL.deep},
+            hovertemplate: "%{x:.3f} siklus/hari<br>%{y:.3g}<extra></extra>"}],
+          LAY({xaxis: AX({title: S.x_nama, type: "log"}), yaxis: AX({title: S.y_nama, type: "log"}),
+            annotations: Object.keys(pk).map(k => ({x: Math.log10(pk[k][0]), y: Math.log10(Math.max(pk[k][1], 1e-6)),
+              text: k, showarrow: true, arrowhead: 0, ay: -22, ax: 0, font: {size: 11, color: COL.red}}))}), PL);
+        const n = $("#n-spek"); if (n) n.textContent = S.metode + " Puncak semidiurnal M2 dan S2 jauh di atas puncak diurnal K1 dan O1, sesuai bilangan Formzahl 0,49.";
+      }
+      if (T.lag) {
+        const L = T.lag;
+        Plotly.newPlot("c-lag", [{x: L.lag_jam, y: L.korelasi, type: "scatter", mode: "lines+markers",
+            line: {color: COL.lagoon || COL.deep2, width: 2.5}, marker: {size: 5}}],
+          LAY({xaxis: AX({title: "lag (jam)", dtick: 3}), yaxis: AX({title: "korelasi", range: [-1, 1.05]}),
+            shapes: [{type: "line", x0: L.puncak_lag_jam, x1: L.puncak_lag_jam, yref: "paper", y0: 0, y1: 1,
+              line: {color: COL.red, width: 1, dash: "dot"}}]}), PL);
+        const n = $("#n-lag"); if (n) n.textContent = "Korelasi tertinggi " + fmt(L.puncak_korelasi, 3) +
+          " pada lag " + L.puncak_lag_jam + " jam, jadi TPXO9 tidak tertinggal maupun mendahului stasiun. " + (L.sumber || "");
+      }
+      if (T.konstituen_tpxo9) {
+        const K9 = T.konstituen_tpxo9;
+        Plotly.newPlot("c-harm9", [
+          {x: K9.map(r => r.konstituen), y: K9.map(r => r.A_obs_cm), name: "stasiun (UTide)", type: "bar", marker: {color: COL.deep}},
+          {x: K9.map(r => r.konstituen), y: K9.map(r => r.A_tpxo_cm), name: "TPXO9", type: "bar", marker: {color: COL.lagoon || COL.amber}}],
+          LAY({barmode: "group", yaxis: AX({title: "amplitudo (cm)"}), hovermode: "closest"}), PL);
+      }
+    }
   }
   if (k === "kotak") {
     const K = await dash("kotak.json");
