@@ -17,17 +17,18 @@
    "volume_seluruh_km3": 51967.67769356745
   },
   "strat": {
-   "mld_min_m": 12.4,
+   "mld_min_m": 11.0,
    "bulan_mld_min": 11,
-   "mld_maks_m": 18.2,
+   "mld_maks_m": 15.7,
    "bulan_mld_maks": 7,
    "termoklin_rata2_m": 49.6311279482812,
-   "N2_maks_rata2_s2": 0.0006338102358958399,
+   "N2_maks_rata2_s2": 0.0008748100383773,
    "phi_maks_Jm3": 361.0354038750881,
    "bulan_phi_maks": 8,
    "phi_min_Jm3": 215.00831345076986,
    "bulan_phi_min": 2,
-   "n_bulan": 120
+   "n_bulan": 120,
+   "kedalaman_profil_maks_m": 1568.0
   },
   "c_input": {
    "h1_m": 49.6311279482812,
@@ -36,16 +37,16 @@
    "gprime_ms2": 0.05764894638286178
   },
   "R": {
-   "c_ms": 1.6508446394571086,
+   "c_ms": 2.33,
    "c_semua": {
-    "c_WKB_0_500m": 1.454918998516817,
-    "c_2lapis": 1.6508446394571086
+    "c_mode1_eigen_penuh": 2.33,
+    "c_WKB_0_dasar": 2.399
    },
    "f_05": 1.2726953901538514e-06,
-   "R_km": 1297.1247104600136,
-   "R_eq_km": 268.54920264367973,
+   "R_km": 1830.7601473423542,
+   "R_eq_km": 318.9915545023554,
    "lebar_median_km": 154.28306250000017,
-   "rasio_R_lebar": 8.407434292795505
+   "rasio_R_lebar": 11.86624194306716
   },
   "ekman": {
    "tau_maks_musim_Nm2": 0.011742542497813702,
@@ -62,24 +63,16 @@
    "kecepatan_angin_min_bulan": 11
   },
   "hu3": {
-   "F_M2": 0.7311745240360228,
-   "aM2_median_m": 0.2561322212907249,
-   "aK1_median_m": 0.2081923161530672,
-   "U_spring_median_ms": 0.07884825911114822,
-   "U_spring_maks_ms": 1.2283309008918255,
-   "S_spring_median": 6.346328166737196,
-   "S_spring_min": 0.4310238719838071,
-   "frac_teraduk_spring": 0.1077703320678391,
-   "frac_teraduk_neap": 0.0,
-   "frac_teraduk_spring_band": [
-    0.09920407979039281,
-    0.12179415622285379
-   ],
-   "frac_teraduk_neap_band": [
-    0.0,
-    0.0
-   ],
-   "frac_teraduk_spring_h_ge_10m": 0.06376379051697025
+   "sumber_U": "TPXO9-atlas-v5 (arus model)",
+   "U_definisi": "maksimum |u| pada jendela 29,53 hari",
+   "U_spring_median_ms": 8.265294731362742,
+   "U_spring_maks_ms": 12.52116105264831,
+   "S_spring_median": 9.456268638185975,
+   "S_spring_min": 3.0730228991540165,
+   "frac_teraduk_spring": 0.0,
+   "frac_teraduk_spring_h_ge_10m": 0.0,
+   "frac_teraduk_neap": null,
+   "ambang": 2.7
   },
   "flush": {
    "T_0_100m_hari": 81.42452928398758,
@@ -98,6 +91,15 @@
     2023,
     2024
    ]
+  },
+  "sumber": {
+   "glorys_penuh": {
+    "produk": "GLOBAL_MULTIYEAR_PHY_001_030",
+    "domain": "120.5-122.5 BT; 0.4 LS - 0.4 LU; 0 m sampai dasar",
+    "periode": "2015-01 s.d. 2024-12 (bulanan)",
+    "tanggal_unduh": "2026-12-10",
+    "versi": "2.5.2"
+   }
   }
  },
  "metadata": {
@@ -188,6 +190,10 @@
     "2024-12-31T18:00"
    ],
    "n_waktu": 14612
-  }
+  },
+  "catatan_impor": [
+   "GLORYS penuh hanya kotak tengah teluk, belum mencakup penampang mulut 123,0 dan 123,5 BT. Transpor dan waktu ganti air seluruh kolom belum sahih.",
+   "U TPXO9 masih satu nilai maksimum untuk jendela 29,53 hari, jadi purnama dan perbani belum terpisah. S_neap sengaja dikosongkan, bukan diisi nol."
+  ]
  }
 }
