@@ -1,0 +1,27 @@
+{
+  "dataset": "UHSLC ERDDAP / GESLA global_hourly_gesla",
+  "dataset_url": "https://uhslc.soest.hawaii.edu/erddap/tabledap/global_hourly_gesla",
+  "station_name": "Bitung",
+  "record_id": "bitung-033-idn-uhslc_fd",
+  "station_code": "033",
+  "station_country_code": "IDN",
+  "latitude_deg_n": 1.438,
+  "longitude_deg_e": 125.19,
+  "requested_period_utc": {
+    "start": "2015-01-01T00:00:00Z",
+    "end": "2024-12-31T23:59:59Z"
+  },
+  "actual_period_utc": {
+    "start": "2015-01-01 00:00:00+00:00",
+    "end": "2024-12-31 23:00:00+00:00"
+  },
+  "raw_rows": 87672,
+  "qc_rows": 72984,
+  "qc_rule": "flag1 == 1 and flag2 == 1 and sea_level is not missing",
+  "median_sampling_interval_seconds": 3600.0,
+  "estimated_completeness_percent": 83.24664659184232,
+  "units": "m",
+  "time_standard": "UTC",
+  "datum_information": "ERDDAP metadata reports datum information unspecified; verify with contributor before absolute-level comparison.",
+  "download_date_utc": "2026-12-10T23:35:02.006050+00:00"
+}

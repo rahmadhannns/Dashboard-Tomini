@@ -1,0 +1,125 @@
+{
+ "metadata": {
+  "dibuat_utc": "2026-12-10 13:56",
+  "chl_sumber": {
+   "2015": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2016": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2017": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2018": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2019": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2020": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2021": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2022": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2023": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M",
+   "2024": "CMEMS cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M"
+  },
+  "produk_cmems": "OCEANCOLOUR_GLO_BGC_L4_MY_009_104 (cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M)",
+  "produk_nasa": "NASA OBPG MODIS-Aqua bulanan 4 km (erdMH1chlamday, ERDDAP)",
+  "domain_unduh": "119.5–125.5° BT; 1.5° LS–3.0° LU",
+  "periode": [
+   2015,
+   2024
+  ],
+  "tanggal_unduh": "2026-12-10",
+  "wilayah": {
+   "teluk": {
+    "lon": [
+     120.0,
+     123.0
+    ],
+    "lat": [
+     -1.0,
+     0.5
+    ],
+    "nama": "Teluk Tomini (barat mulut 123° BT)"
+   },
+   "kotak_tengah": {
+    "lon": [
+     120.5,
+     122.5
+    ],
+    "lat": [
+     -0.4,
+     0.4
+    ],
+    "nama": "Kotak tengah teluk"
+   },
+   "togean": {
+    "lon": [
+     121.3,
+     122.4
+    ],
+    "lat": [
+     -0.7,
+     -0.1
+    ],
+    "nama": "Sekitar Kepulauan Togean"
+   },
+   "laut_maluku": {
+    "lon": [
+     124.0,
+     125.5
+    ],
+    "lat": [
+     -0.8,
+     0.4
+    ],
+    "nama": "Laut Maluku, di luar mulut teluk"
+   },
+   "laut_sulawesi": {
+    "lon": [
+     120.5,
+     123.5
+    ],
+    "lat": [
+     1.5,
+     3.0
+    ],
+    "nama": "Laut Sulawesi, di utara lengan utara"
+   }
+  },
+  "pesisir_km": 12.0,
+  "catatan": "Median wilayah per bulan. Pesisir = piksel laut ≤ 12 km dari daratan di kotak teluk; daratan = piksel yang tidak pernah berisi data. Resolusi 4 km belum memisahkan teluk-teluk kecil di Togean; klorofil menunjukkan kesuburan, bukan pencemaran."
+ },
+ "hasil": {
+  "chl": {
+   "teluk_median_mgm3": 0.138,
+   "teluk_tengah_median_mgm3": 0.133,
+   "teluk_pesisir_median_mgm3": 0.181,
+   "togean_median_mgm3": 0.137,
+   "pembanding_median_mgm3": 0.152,
+   "pembanding": "laut_maluku",
+   "bulan_maks_teluk": 1,
+   "bulan_min_teluk": 6,
+   "rasio_maks_min_musiman": 1.37,
+   "frac_pesisir_lebih_1": 0.005,
+   "cakupan_bulan_teluk": 1.0,
+   "cakupan_piksel_rata2": 1.0,
+   "periode": [
+    2015,
+    2024
+   ],
+   "komposit_angin": {
+    "angin kuat": {
+     "angin_ms": 3.0895,
+     "chl_tengah_mgm3": 0.1494,
+     "chl_pesisir_mgm3": 0.1909,
+     "anom_log10_chl_tengah": 0.0201
+    },
+    "angin lemah": {
+     "angin_ms": 1.9412,
+     "chl_tengah_mgm3": 0.1243,
+     "chl_pesisir_mgm3": 0.1685,
+     "anom_log10_chl_tengah": -0.0278
+    },
+    "sedang": {
+     "angin_ms": 2.3602,
+     "chl_tengah_mgm3": 0.1369,
+     "chl_pesisir_mgm3": 0.1845,
+     "anom_log10_chl_tengah": 0.0039
+    }
+   },
+   "korelasi_angin_vs_anom_chl": 0.31
+  }
+ }
+}

@@ -1,0 +1,5 @@
+latitude,longitude,station_name,station_code,station_country_code,record_id,distance_from_tomini_center_km
+1.438,125.19,Bitung,033,IDN,bitung-033-idn-uhslc_fd,414.5492214294789
+1.438,125.19,Bitung,033A,IDN,bitung-033a-idn-uhslc_rq,414.5492214294789
+-0.683,117.417,Bajor,414A,IDN,bajor-414a-idn-uhslc_rq,487.7452156288493
+2.1,117.75,Lungsurannaga,410A,IDN,lungsurannaga-410a-idn-uhslc_rq,502.26186391015193

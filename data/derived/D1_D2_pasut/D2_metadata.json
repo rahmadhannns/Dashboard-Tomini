@@ -1,0 +1,39 @@
+{
+  "source": "TPXO9-atlas-v5-nc (Box shared model folder)",
+  "access_method": "Box API using temporary Box Developer Token; folder ID 149098815816 (nested model folder resolved by folder contents)",
+  "model_version": "TPXO9-atlas-v5-nc",
+  "model_folder": "/content/Teluk_Tomini_D1_D2_TPXO9/D2_TPXO9/TPXO9_atlas_v5",
+  "constituents": [
+    "q1",
+    "o1",
+    "p1",
+    "k1",
+    "n2",
+    "m2",
+    "s1",
+    "s2",
+    "k2",
+    "m4",
+    "ms4",
+    "mn4",
+    "2n2",
+    "mf",
+    "mm"
+  ],
+  "domain": {
+    "lon_min": 120.0,
+    "lon_max": 123.5,
+    "lat_min": -1.0,
+    "lat_max": 1.0
+  },
+  "grid_step_degrees": 0.03333333333333333,
+  "current_reconstruction_start_utc": "2024-01-01T00:00:00.000000000",
+  "current_reconstruction_end_utc": "2024-01-30T12:00:00.000000000",
+  "cycle_days_requested": 29.53,
+  "time_step_hours": 1,
+  "current_units_source": "pyTMD standardized cm/s",
+  "current_units_output": "m/s",
+  "U_definition": "maximum time value of hypot(eastward_u,northward_v) during sampled 29.53-day window",
+  "download_date_utc": "2026-12-10T23:42:14.740968+00:00",
+  "pyTMD_version": "3.1.0"
+}

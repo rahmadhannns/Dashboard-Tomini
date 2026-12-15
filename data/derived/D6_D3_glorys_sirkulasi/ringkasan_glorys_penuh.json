@@ -1,0 +1,67 @@
+{
+ "hasil": {
+  "c_mode1_eigen_rata2_ms": 2.33,
+  "c_WKB_0_dasar_rata2_ms": 2.399,
+  "R_05_km": 1831.0,
+  "R_eq_km": 319.0,
+  "mld_mlotst_min_m": 11.0,
+  "mld_mlotst_maks_m": 15.7,
+  "kedalaman_profil_maks_m": 1568.0
+ },
+ "metadata": {
+  "produk": "GLOBAL_MULTIYEAR_PHY_001_030",
+  "dataset_per_tahun": [
+   {
+    "tahun": 2015,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2016,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2017,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2018,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2019,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2020,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2021,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2022,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2023,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   },
+   {
+    "tahun": 2024,
+    "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1M-m"
+   }
+  ],
+  "n_bulan": 120,
+  "variabel": [
+   "thetao",
+   "so",
+   "mlotst"
+  ],
+  "domain": "120.5-122.5 BT; 0.4 LS - 0.4 LU; 0 m sampai dasar",
+  "periode": "2015-01 s.d. 2024-12 (bulanan)",
+  "titik_dipakai": "kedalaman >= 1000 m",
+  "tanggal_unduh": "2026-12-10",
+  "versi_copernicusmarine": "2.5.2"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "dibuat_utc": "2026-12-10 13:39",
+ "notebook": [
+  "notebooks/Tomini_D4_SST_MUR.ipynb",
+  "notebooks/Tomini_D5_klorofil.ipynb"
+ ],
+ "sst_sumber": "NASA JPL MUR SST v4.1 (GHRSST L4), lewat NOAA CoastWatch ERDDAP: jplMURSST41mday (bulanan, 0,01°) dan jplMURSST41 (harian, diambil tiap 5 piksel)",
+ "sst_url_contoh": [
+  "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41mday.nc?sst[(2015-01-01T00:00:00Z):1:(2015-12-31T00:00:00Z)][(-1.5):1:(3.0)][(119.5):1:(125.5)]",
+  "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.nc?analysed_sst[(2015-01-01T09:00:00Z):1:(2015-12-31T09:00:00Z)][(-1.5):5:(3.0)][(119.5):5:(125.5)]"
+ ],
+ "chl_sumber": "OCEANCOLOUR_GLO_BGC_L4_MY_009_104 (cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M)",
+ "chl_cadangan": "NASA OBPG MODIS-Aqua bulanan 4 km (erdMH1chlamday, ERDDAP)",
+ "domain_unduh": "119.5–125.5° BT; 1.5° LS–3.0° LU",
+ "tanggal_unduh": "2026-12-10",
+ "wilayah": {
+  "teluk": {
+   "lon": [
+    120.0,
+    123.0
+   ],
+   "lat": [
+    -1.0,
+    0.5
+   ],
+   "nama": "Teluk Tomini (barat mulut 123° BT)"
+  },
+  "kotak_tengah": {
+   "lon": [
+    120.5,
+    122.5
+   ],
+   "lat": [
+    -0.4,
+    0.4
+   ],
+   "nama": "Kotak tengah teluk"
+  },
+  "togean": {
+   "lon": [
+    121.3,
+    122.4
+   ],
+   "lat": [
+    -0.7,
+    -0.1
+   ],
+   "nama": "Sekitar Kepulauan Togean"
+  },
+  "laut_maluku": {
+   "lon": [
+    124.0,
+    125.5
+   ],
+   "lat": [
+    -0.8,
+    0.4
+   ],
+   "nama": "Laut Maluku, di luar mulut teluk"
+  },
+  "laut_sulawesi": {
+   "lon": [
+    120.5,
+    123.5
+   ],
+   "lat": [
+    1.5,
+    3.0
+   ],
+   "nama": "Laut Sulawesi, di utara lengan utara"
+  }
+ },
+ "klimatologi": [
+  2015,
+  2024
+ ],
+ "periode": [
+  2015,
+  2024
+ ],
+ "catatan": "MUR mulai 2002, jadi klimatologi acuan memakai 2015–2024 (bukan 1991–2020 seperti OISST). Ambang stres panas dipakai pada rata-rata bulanan wilayah; tren 10 tahun dipengaruhi ENSO dan belum dikoreksi autokorelasi. Bulan tanpa data MUR: 2023-06. Median wilayah per bulan. Pesisir = piksel laut ≤ 12 km dari daratan di kotak teluk; daratan = piksel yang tidak pernah berisi data. Resolusi 4 km belum memisahkan teluk-teluk kecil di Togean; klorofil menunjukkan kesuburan, bukan pencemaran."
+}

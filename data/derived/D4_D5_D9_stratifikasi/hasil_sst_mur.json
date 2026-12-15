@@ -1,0 +1,130 @@
+{
+ "metadata": {
+  "dibuat_utc": "2026-12-10 13:39",
+  "sst_sumber": "NASA JPL MUR SST v4.1 (GHRSST L4), lewat NOAA CoastWatch ERDDAP: jplMURSST41mday (bulanan, 0,01°) dan jplMURSST41 (harian, diambil tiap 5 piksel)",
+  "domain_unduh": "119.5–125.5° BT; 1.5° LS–3.0° LU",
+  "periode": [
+   2015,
+   2024
+  ],
+  "klimatologi": [
+   2015,
+   2024
+  ],
+  "tanggal_unduh": "2026-12-10",
+  "url_contoh": [
+   "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41mday.nc?sst[(2015-01-01T00:00:00Z):1:(2015-12-31T00:00:00Z)][(-1.5):1:(3.0)][(119.5):1:(125.5)]",
+   "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.nc?analysed_sst[(2015-01-01T09:00:00Z):1:(2015-12-31T09:00:00Z)][(-1.5):5:(3.0)][(119.5):5:(125.5)]"
+  ],
+  "wilayah": {
+   "teluk": {
+    "lon": [
+     120.0,
+     123.0
+    ],
+    "lat": [
+     -1.0,
+     0.5
+    ],
+    "nama": "Teluk Tomini (barat mulut 123° BT)"
+   },
+   "kotak_tengah": {
+    "lon": [
+     120.5,
+     122.5
+    ],
+    "lat": [
+     -0.4,
+     0.4
+    ],
+    "nama": "Kotak tengah teluk"
+   },
+   "togean": {
+    "lon": [
+     121.3,
+     122.4
+    ],
+    "lat": [
+     -0.7,
+     -0.1
+    ],
+    "nama": "Sekitar Kepulauan Togean"
+   },
+   "laut_maluku": {
+    "lon": [
+     124.0,
+     125.5
+    ],
+    "lat": [
+     -0.8,
+     0.4
+    ],
+    "nama": "Laut Maluku, di luar mulut teluk"
+   },
+   "laut_sulawesi": {
+    "lon": [
+     120.5,
+     123.5
+    ],
+    "lat": [
+     1.5,
+     3.0
+    ],
+    "nama": "Laut Sulawesi, di utara lengan utara"
+   }
+  },
+  "catatan": "MUR mulai 2002, jadi klimatologi acuan memakai 2015–2024 (bukan 1991–2020 seperti OISST). Ambang stres panas dipakai pada rata-rata bulanan wilayah; tren 10 tahun dipengaruhi ENSO dan belum dikoreksi autokorelasi."
+ },
+ "hasil": {
+  "sst": {
+   "periode": [
+    2015,
+    2024
+   ],
+   "teluk_rata2_C": 30.06,
+   "pembanding": "laut_maluku",
+   "pembanding_rata2_C": 29.46,
+   "selisih_rata2_C": 0.6,
+   "selisih_sd_C": 0.61,
+   "selisih_bulan_hangat_C": 0.34,
+   "frac_bulan_teluk_lebih_hangat": 0.849,
+   "selisih_vs_laut_sulawesi_C": 0.19,
+   "togean_rata2_C": 30.17,
+   "selisih_togean_vs_tengah_C": 0.1,
+   "bulan_hangat_klim": [
+    5,
+    11,
+    4
+   ],
+   "teluk_maks_C": 30.81,
+   "teluk_maks_bulan": "2016-05",
+   "mmm_C": 30.47,
+   "bulan_mmm": 5,
+   "mmm_acuan": "klimatologi 2015–2024",
+   "ambang_C": 31.47,
+   "n_bulan_lewat_ambang": 0,
+   "bulan_lewat_ambang": [],
+   "n_bulan_lewat_mmm": 15,
+   "anomali_maks_C": 0.59,
+   "tren_periode_C_per_dekade": 0.18,
+   "tren_periode_ci95": 0.17,
+   "harian": {
+    "n_hari": 3651,
+    "teluk_maks_harian_C": 31.45,
+    "tanggal_maks": "2017-04-14",
+    "teluk_p99_C": 31.06,
+    "n_hari_lewat_ambang_bulanan": 0,
+    "togean_maks_harian_C": 31.89,
+    "resolusi": "0.05°"
+   }
+  },
+  "klaim_rawan": {
+   "status": "part",
+   "kata": "didukung sebagian",
+   "a_teluk_lebih_hangat": true,
+   "b_ada_bulan_stres_panas": false,
+   "aturan": "(a) selisih teluk − Laut Maluku ≥ 0.2 °C; (b) ≥ 1 bulan rata-rata teluk > MMM 2015–2024 + 1 °C",
+   "kalimat": "Pemanasan didukung sebagian oleh data SST satelit NASA MUR (≈ 1 km). Pada 2015–2024 permukaan teluk rata-rata 30,1 °C, lebih hangat 0,60 °C dibanding Laut Maluku di luar mulut teluk. Rata-rata bulanan teluk melewati ambang stres panas 31,5 °C (bulan terhangat 2015–2024 ditambah 1 °C) tidak sekali pun. Bulan terpanas 2016-05 (30,8 °C)."
+  }
+ }
+}
