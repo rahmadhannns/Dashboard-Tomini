@@ -545,7 +545,7 @@ async function showView(k, jump = true) {
 const num = s => { if (typeof s === "number") return s; if (!s) return NaN; const m = String(s).replace(/\./g, "").replace(",", ".").match(/-?\d+(\.\d+)?/); return m ? +m[0] : NaN; };
 async function initPred() {
   const P = await csv("prediksi_H3.csv");
-  $("#pred-lead").innerHTML = "Prediksi diambil dari proposal H3 (dikunci sebelum data diolah) dan disimpan di <code>data/derived/prediksi_H3.csv</code>. Kolom hasil terisi otomatis dari data. Klik baris untuk melihat catatannya.";
+  $("#pred-lead").innerHTML = "<b>Catatan kejujuran.</b> Kelompok tidak menyusun proposal H3, sehingga prediksi di bawah ini <b>tidak dikunci</b> sebelum data diolah dan perbandingan ini <b>bukan uji buta</b>. Prediksi diturunkan dari analisis skala pada 16 Desember 2026, memakai masukan tipikal dari peta laut dan nilai khas perairan tropis, bukan dari hasil olahan kami sendiri. Cara menurunkan tiap angka tercatat di kolom catatan (klik baris) dan di <code>data/derived/prediksi_H3.csv</code>. Kolom hasil terisi otomatis dari data.";
   const T = $("#predtab"); T.innerHTML = "<tr><th>Besaran</th><th>Satuan</th><th>Prediksi H3</th><th>Hasil data</th><th>Data ÷ prediksi</th></tr>";
   if (!P) { T.append(el("tr", {}, `<td colspan=5>prediksi_H3.csv belum ada</td>`)); return; }
   let kosong = 0, beda = 0;
