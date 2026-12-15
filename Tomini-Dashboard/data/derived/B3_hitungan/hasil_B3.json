@@ -63,15 +63,17 @@
    "kecepatan_angin_min_bulan": 11
   },
   "hu3": {
-   "sumber_U": "TPXO9-atlas-v5 (arus model)",
-   "U_definisi": "maksimum |u| pada jendela 29,53 hari",
-   "U_spring_median_ms": 8.265294731362742,
-   "U_spring_maks_ms": 12.52116105264831,
+   "sumber_U": "TPXO9-atlas-v5, amplitudo M2; batimetri GEBCO_2026",
+   "U_definisi": "amplitudo arus pasut M2 (bukan maksimum); pembanding U maksimum 29,53 hari disimpan sebagai S_Umax",
+   "U_spring_median_ms": 0.008014589931561969,
+   "U_spring_maks_ms": 0.28683192862843393,
    "S_spring_median": 9.456268638185975,
    "S_spring_min": 3.0730228991540165,
    "frac_teraduk_spring": 0.0,
    "frac_teraduk_spring_h_ge_10m": 0.0,
    "frac_teraduk_neap": null,
+   "S_Umax_median": 8.265294731362742,
+   "frac_teraduk_Umax": 0.00048484848484848484,
    "ambang": 2.7
   },
   "flush": {
@@ -192,8 +194,8 @@
    "n_waktu": 14612
   },
   "catatan_impor": [
-   "GLORYS penuh hanya kotak tengah teluk, belum mencakup penampang mulut 123,0 dan 123,5 BT. Transpor dan waktu ganti air seluruh kolom belum sahih.",
-   "U TPXO9 masih satu nilai maksimum untuk jendela 29,53 hari, jadi purnama dan perbani belum terpisah. S_neap sengaja dikosongkan, bukan diisi nol."
+   "U = amplitudo M2 TPXO9, batimetri GEBCO. Spring/neap belum dipisah: S_neap kosong, bukan nol.",
+   "Pembanding metode lama (U = a*sqrt(g/h)) memberi S median 6,3 dan 10,8% teraduk; selisihnya bahan B4."
   ]
  }
 }
